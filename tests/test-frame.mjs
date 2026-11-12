@@ -816,6 +816,17 @@ printf '%s\\x1f%s\\x1f%s\\x1f%s\\x1f%s' "\${PS1@P}" "$HOSTNAM" "$cur_tty" "\${PR
   }
   if (!/white-space:\s*pre;/.test(rule))
     wrong.push('.ps1-line leaves a prompt line to be broken in two by its box');
+  // The number the sheet divides by is measured, and it has to be measured on the lines
+  // the page drew: a line of one's own to measure against is a line of the page, and it
+  // made the whole page wider than the window (and miniature at a phone's widths).
+  const app = readFileSync(join(repoRoot, 'webpage', 'frontend', 'src', 'App.vue'), 'utf8');
+  const measuring = /function measurePreview\(\)[\s\S]*?\n}/.exec(app);
+  if (!measuring)
+    wrong.push('the width of the longest line is no longer measured in src/App.vue');
+  else if (!measuring[0].includes("querySelectorAll('.ps1-line')"))
+    wrong.push(
+      'the preview is not measured on the lines the page drew - measure the .ps1-line elements, add nothing to the box'
+    );
   if (wrong.length) wrong.forEach((what) => fail(what));
   else ok(`the font size of the preview fits its longest line: ${FILLED_PREVIEW} glyphs, ${fills.toFixed(1)}% of the box`);
 }
