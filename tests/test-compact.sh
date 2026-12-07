@@ -282,9 +282,12 @@ RC
     # The bindings, asked of the shell that holds them. A shell command bound to a
     # key is listed by bind -X and a macro by bind -s, and each is asked to answer
     # with a word split from the command that asks, so that the echo of the typing
-    # cannot be mistaken for the answer.
-    printf '%s\n' 'bind -X | grep -qF "\"\\C-x\\C-p\": \"__bb_line_take\"" && echo T""AKE'
-    printf '%s\n' 'bind -X | grep -qF "\"\\C-x\\C-b\": \"__bb_line_give\"" && echo G""IVE'
+    # cannot be mistaken for the answer. The two halves of the pattern are what grep
+    # looks for on one and the same line: bash printed a function as `key": "name"`
+    # up to 5.2 and as `key" "name"` from 5.3 on, so the colon between them is not
+    # asked of bash.
+    printf '%s\n' 'bind -X | grep -F "\"\\C-x\\C-p" | grep -qF "\"__bb_line_take\"" && echo T""AKE'
+    printf '%s\n' 'bind -X | grep -F "\"\\C-x\\C-b" | grep -qF "\"__bb_line_give\"" && echo G""IVE'
     printf '%s\n' 'bind -s | grep -qF "\"\\ec\": \"\\C-x\\C-p\\C-m\\C-x\\C-b\"" && echo M""ACRO'
     printf 'bind -p | grep -q history-search-backward && echo S""EARCHED\n'
     printf 'exit\n'

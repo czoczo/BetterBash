@@ -1,7 +1,7 @@
 <template src="./template.html"></template>
 
 <script setup>
-import { ref, computed, watchEffect, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, watchEffect, onMounted, onBeforeUnmount } from 'vue';
 import { buildAccentPalette, applyAccentPalette } from './theme';
 import { hostAvatar } from './avatar';
 import { randomHostname } from './hostname';
@@ -534,6 +534,41 @@ watchEffect(() => {
   applyAccentPalette(accentPalette.value);
 });
 
+// --- The font size of the preview ------------------------------------------------
+// One font size for the whole preview (so terminal columns keep lining up), and that
+// size is whatever the longest line of it fits in. The width of that line in ems is not
+// the same from one machine to another: the box drawing of a frame comes from a fallback
+// font of the machine and the webfont of the page arrives late or not at all, so a ratio
+// worked out of an assumed 0.6em glyph filled 96% of the black box on one machine and
+// 104% - a line broken in two - on another. It is measured here, on the machine looking
+// at the preview, and handed over as --preview-em (see .ps1-line in style.css).
+const terminalEl = ref(null);
+function measurePreview() {
+  const box = terminalEl.value;
+  if (!box) return;
+  // The pieces of a line are one per colour, and none of them wraps (.ps1-line holds
+  // white-space: pre), so their widths add up to the width of the line - measured on
+  // the page, in the font the page and the machine ended up drawing with, which is
+  // what no probe of one's own can promise.
+  let widest = 0;
+  let size = 0;
+  for (const line of box.querySelectorAll('.ps1-line')) {
+    let width = 0;
+    for (const piece of line.children) width += piece.getBoundingClientRect().width;
+    if (width > widest) {
+      widest = width;
+      size = parseFloat(getComputedStyle(line).fontSize);
+    }
+  }
+  // A measurement of nothing would make the calc() of the sheet invalid and leave the
+  // preview no font size at all, so the sheet keeps to its own ratio instead.
+  if (widest > 0 && size > 0) box.style.setProperty('--preview-em', (widest / size).toFixed(3));
+}
+
+// Every box of the page unticked, and every hostname typed in, makes another line -
+// and it is the line on the page that is measured, so after the page has drawn it.
+watch(previewTopLines, measurePreview, { flush: 'post' });
+
 function onHashChange() {
   const hash = window.location.hash;
   if (!hash || hash.length <= 1) return;
@@ -543,10 +578,17 @@ function onHashChange() {
 
 onMounted(() => {
   window.addEventListener('hashchange', onHashChange);
+  measurePreview();
+  // What is measured before the webfont of the page is in is the width of the font
+  // standing in for it, so measure again once the fonts have arrived - and again for
+  // a font that arrives later still, which is when the preview goes wrong.
+  document.fonts?.ready.then(measurePreview);
+  document.fonts?.addEventListener('loadingdone', measurePreview);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', onHashChange);
+  document.fonts?.removeEventListener('loadingdone', measurePreview);
 });
 
 </script>
