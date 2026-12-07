@@ -1,0 +1,21 @@
+/* The font the page draws with, served from the app itself (public/fonts) instead of
+   fonts.googleapis.com: nothing of the page is asked of a third party, and the font is
+   there at the first painted frame rather than after a request that may be slow,
+   blocked or never made. The file is the latin subset of the font as
+   https://fonts.google.com publishes it, under the SIL Open Font License held in
+   public/fonts/OFL.txt.
+
+   Only latin, because only latin is typed here: the box drawing of a frame (─ ┌ └ ┈)
+   and the marks of the prompt (↵ ↻) are in no subset of this font and come from the
+   machine's own monospace, which is what src/App.vue measures around (see
+   --preview-em there and .ps1-line in src/style.css). Tiny5, the other family the page
+   once fetched, is not bundled: it is named by the h1 rule of src/style.css and no h1
+   is drawn. */
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  /* One variable file across the weights, so a bold prompt needs no download either. */
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-code-pro-latin.woff2') format('woff2');
+}
