@@ -8,9 +8,11 @@
 # :point_right: Visit [betterbash.cz0.cz](https://betterbash.cz0.cz) for WebUI configurator! :point_left:
 
 ## :sparkles: Features
-- :zap: Simple installation without dependencies or additional fonts.
-- :accordion: Alt+c collapses the prompt to the line you type on, Alt+c draws the two-line frame back.
-- :white_check_mark: Every element of the first line - is optional.
+- :zap: **Simple installation without dependencies or additional fonts.**
+- :accordion: **Alt+c collapses the prompt to the line you type on, Alt+c draws the two-line frame back.**
+- :white_check_mark: **Every element of the first line is optional.**
+- :traffic_light: Git status (if current directory inside git repository).
+- :scroll: Rapid history search with up/down arrows based on current input.
 - :performing_arts: Highlighted root user.
 - :art: Unique host avatar based on hostname. Reduces the risk of terminal confusion, while running multiple SSH sessions.
 - :1234: Shows number of background processes if more than zero.
@@ -19,8 +21,6 @@
 - :clock4: Date and time. Time changes color if exit code other than zero.
 - :stopwatch: Duration of the previous command in seconds.
 - :file_folder: Current directory path.
-- :traffic_light: Git status (if current directory inside git repository).
-- :scroll: Rapid history search with up/down arrows based on current input.
 
 ## Preview
 <p align="center">
@@ -30,18 +30,17 @@
 </p>
 
 ### :star: Give a Star! 
-
-Support this project by **giving it a star**. Thanks!
 If you find this project useful, **give it a star** to help it reach more users.
 
 ## :rocket: Install
 Install the theme shown in the screenshot above using the commands below, or **go to
 the [web configurator](https://betterbash.cz0.cz) and customize the look to match your taste!**
+
 After downloading the scripts, these commands let you check them before running any of them!
 
 with **git**
 ```
-git clone -q --depth 1 --branch 0.1.3 https://github.com/czoczo/BetterBash ~/.bb && read -p"$(<~/.bb/q)" -n1 && [[ $REPLY == [Yy] ]] && . ~/.bb/prompt/bb.sh 1vN-z_5v_gAAA
+git clone -q --depth 1 --branch main https://github.com/czoczo/BetterBash ~/.bb && read -p"$(<~/.bb/q)" -n1 && [[ $REPLY == [Yy] ]] && . ~/.bb/prompt/bb.sh 1vN-z_5v_gAAA
 ```
 with **curl**
 ```
