@@ -5,22 +5,22 @@
 </h1>
   
   
-# :point_right: Visit [betterbash.cz0.cz](https://betterbash.cz0.cz) for WebUI configurator! :point_left:
-
 ## :sparkles: Features
-- :zap: **Simple installation without dependencies or additional fonts.**
-- :accordion: **Alt+c collapses the prompt to the line you type on, Alt+c draws the two-line frame back.**
-- :white_check_mark: **Every element of the first line is optional.**
-- :traffic_light: Git status (if current directory inside git repository).
-- :scroll: Rapid history search with up/down arrows based on current input.
-- :performing_arts: Highlighted root user.
-- :art: Unique host avatar based on hostname. Reduces the risk of terminal confusion, while running multiple SSH sessions.
-- :1234: Shows number of background processes if more than zero.
-- :straight_ruler: Line separating commands output.
-- :arrow_down: Shows exit code if other than zero.
-- :clock4: Date and time. Time changes color if exit code other than zero.
-- :stopwatch: Duration of the previous command in seconds.
-- :file_folder: Current directory path.
+-  **In just a few seconds, customize BetterBash to match your theme by changing the color scheme and the information displayed through the online WebUI!**
+-  **Simple installation without dependencies or additional fonts.**
+-  **Alt+c collapses the prompt to the line you type on, Alt+c draws the two-line frame back.**
+-  Git status (if current directory inside git repository).
+-  Rapid history search with up/down arrows based on current input.
+-  Highlighted root user.
+-  Unique host avatar based on hostname. Reduces the risk of terminal confusion, while running multiple SSH sessions.
+-  Shows number of background processes if more than zero.
+-  Line separating commands output.
+-  Shows exit code if other than zero.
+-  Date and time. Time changes color if exit code other than zero.
+-  Duration of the previous command in seconds.
+-  Current directory path.
+
+# :point_right: Visit [betterbash.cz0.cz](https://betterbash.cz0.cz) for WebUI configurator! :point_left:
 
 ## Preview
 <p align="center">
