@@ -6,7 +6,7 @@
   
   
 ## :sparkles: Features
--  **In just a few seconds, customize BetterBash to match your theme by changing the color scheme and the information displayed through the online WebUI!**
+-  **In just a few seconds, [customize BetterBash](https://betterbash.cz0.cz) to match your theme by changing the color scheme and the information displayed through the online WebUI!**
 -  **Simple installation without dependencies or additional fonts.**
 -  **Alt+c collapses the prompt to the line you type on, Alt+c draws the two-line frame back.**
 -  Git status (if current directory inside git repository).
